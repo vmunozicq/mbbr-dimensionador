@@ -1,0 +1,10 @@
+[project]
+name = "mbbr-dimensionador"
+version = "0.1.0"
+description = "Dimensionador MBBR para campamentos con verificador DS 90 / DS 609 / DS 46 y control estadístico del efluente"
+requires-python = ">=3.10"
+license = "MIT"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
