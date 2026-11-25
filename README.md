@@ -2,7 +2,7 @@
 
 > Dimensiona una planta compacta MBBR para un campamento a partir de su población y dice qué norma de descarga cumple el efluente, y con cuánta holgura.
 
-[![CI](https://github.com/Vicho1996/NOMBRE-REPO/actions/workflows/ci.yml/badge.svg)](https://github.com/Vicho1996/NOMBRE-REPO/actions/workflows/ci.yml)
+[![CI](https://github.com/vmunozicq/mbbr-dimensionador/actions/workflows/ci.yml/badge.svg)](https://github.com/vmunozicq/mbbr-dimensionador/actions/workflows/ci.yml)
 [![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://NOMBRE-APP.streamlit.app)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 
@@ -79,8 +79,8 @@ Además hay casos calculados a mano para la aireación y la carta I-MR, y 16 lí
 ### Ejecutar en local
 
 ```bash
-git clone https://github.com/Vicho1996/NOMBRE-REPO.git
-cd NOMBRE-REPO
+git clone https://github.com/vmunozicq/mbbr-dimensionador.git
+cd mbbr-dimensionador
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt -r requirements-dev.txt
 pytest
@@ -105,4 +105,4 @@ Yo definí el modelo: supuestos, ecuaciones y casos de validación ([`docs/model
 
 Código bajo licencia [MIT](LICENSE). Los límites normativos son texto legal chileno; la bibliografía se cita, no se reproduce (ver [`SOURCES.md`](SOURCES.md)).
 
-Proyecto personal de Vicente Muñoz, Ingeniero Civil Químico. [LinkedIn](https://www.linkedin.com/in/vicente-mu%C3%B1oz-748aa2230) · [Otros proyectos](https://github.com/Vicho1996)
+Proyecto personal de Vicente Muñoz, Ingeniero Civil Químico. [LinkedIn](https://www.linkedin.com/in/vicente-mu%C3%B1oz-748aa2230) · [Otros proyectos](https://github.com/vmunozicq)
