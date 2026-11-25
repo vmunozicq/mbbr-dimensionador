@@ -206,4 +206,4 @@ $$C_{pk} = \frac{\mathrm{USL} - \bar{x}}{3\,\sigma_{corto}} \qquad P_{pk} = \fra
 | V8 | Límites de carta I-MR | Caso a mano de 5 datos | Exacto | `test_limites_imr_caso_a_mano` |
 | V9 | Límites normativos clave | Copias de LeyChile citadas en SOURCES.md | 16 valores fijados en tests | `test_limites_clave` |
 
-**Pendiente para Vicente:** agregar un ejemplo resuelto de Metcalf & Eddy (5ª ed., cap. 9, ejemplo de MBBR) transcribiendo los datos de entrada y resultados a `tests/test_validacion_bengtson.py`. Con eso la validación descansa en dos fuentes independientes.
+**Pendiente para Vicente:** agregar un ejemplo resuelto de Metcalf & Eddy (5ª ed., cap. 9, ejemplo de MBBR) transcribiendo los datos de entrada y resultados a `tests/test_validacion.py`. Con eso la validación descansa en dos fuentes independientes.

@@ -3,14 +3,14 @@
 Método: el área de biopelícula requerida se obtiene de la carga del contaminante
 dividida por la tasa de carga superficial de diseño (SALR, g/m²·d), como en
 Ødegaard (1999, 2006) y Metcalf & Eddy (2014, cap. 9). Cada supuesto numérico
-lleva una marca [S#] que remite a MODELO.md, donde está su justificación y fuente.
+lleva una marca [S#] que remite a docs/modelo.md, donde está su justificación y fuente.
 
 Unidades internas: caudal en m³/d, concentraciones en mg/L (= g/m³), cargas en g/d.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field, asdict
+from dataclasses import asdict, dataclass, field
 
 # ---------------------------------------------------------------------------
 # Afluente
@@ -76,7 +76,9 @@ class Carrier:
 
     def __post_init__(self) -> None:
         if not 0 < self.fraccion_llenado <= 0.70:
-            raise ValueError("la fracción de llenado debe estar entre 0 y 0,70 (límite práctico de mezcla)")
+            raise ValueError(
+                "la fracción de llenado debe estar entre 0 y 0,70 (límite práctico de mezcla)"
+            )
         if not 0 < self.fraccion_vacios < 1:
             raise ValueError("la fracción de vacíos debe estar entre 0 y 1")
 
@@ -112,8 +114,15 @@ def razon_remocion_dbo(salr_g_m2_d: float) -> float:
     return 0.975 - 0.007 * salr_g_m2_d
 
 
-def _geometria(nombre: str, carga_g_d: float, salr: float, carrier: Carrier,
-               q_m3d: float, factor_punta: float, efluente_mgL: float) -> Etapa:
+def _geometria(
+    nombre: str,
+    carga_g_d: float,
+    salr: float,
+    carrier: Carrier,
+    q_m3d: float,
+    factor_punta: float,
+    efluente_mgL: float,
+) -> Etapa:
     area = carga_g_d / salr
     v_carrier = area / carrier.superficie_especifica_m2m3
     v_estanque = v_carrier / carrier.fraccion_llenado
@@ -134,9 +143,14 @@ def _geometria(nombre: str, carga_g_d: float, salr: float, carrier: Carrier,
     )
 
 
-def etapa_dbo(afluente: Afluente, carrier: Carrier, salr_g_m2_d: float = 7.5,
-              dbo_entrada_mgL: float | None = None, nombre: str = "Etapa DBO",
-              razon_remocion: float | None = None) -> Etapa:
+def etapa_dbo(
+    afluente: Afluente,
+    carrier: Carrier,
+    salr_g_m2_d: float = 7.5,
+    dbo_entrada_mgL: float | None = None,
+    nombre: str = "Etapa DBO",
+    razon_remocion: float | None = None,
+) -> Etapa:
     """Etapa de remoción de DBO5. SALR por defecto 7,5 g/m²·d (90–95 % de remoción, Ødegaard 1999).
 
     razon_remocion permite fijar SARR/SALR a mano (por ejemplo, el punto medio de la
@@ -146,8 +160,9 @@ def etapa_dbo(afluente: Afluente, carrier: Carrier, salr_g_m2_d: float = 7.5,
     carga = afluente.caudal_m3d * s0
     eficiencia = razon_remocion_dbo(salr_g_m2_d) if razon_remocion is None else razon_remocion
     se = s0 * (1.0 - eficiencia)
-    return _geometria(nombre, carga, salr_g_m2_d, carrier, afluente.caudal_m3d,
-                      afluente.factor_punta, se)
+    return _geometria(
+        nombre, carga, salr_g_m2_d, carrier, afluente.caudal_m3d, afluente.factor_punta, se
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -159,8 +174,9 @@ THETA_LIMITADO_OD = 1.058  # Salvetti et al. (2006)
 THETA_LIMITADO_NH3 = 1.098  # Salvetti et al. (2006)
 
 
-def tasa_nitrificacion(nh4_efluente_mgL: float, od_mgL: float = 3.0,
-                       temperatura_C: float = 15.0) -> tuple[float, str]:
+def tasa_nitrificacion(
+    nh4_efluente_mgL: float, od_mgL: float = 3.0, temperatura_C: float = 15.0
+) -> tuple[float, str]:
     """Tasa de remoción superficial de amonio (g N/m²·d) y régimen limitante.
 
     Rama limitada por amonio (M&E 2014, ec. 9-48, a 15 °C): SARR = 3,3·N/(2,2 + N).
@@ -177,9 +193,15 @@ def tasa_nitrificacion(nh4_efluente_mgL: float, od_mgL: float = 3.0,
     return sarr_nh3 * THETA_LIMITADO_NH3 ** (temperatura_C - 15.0), "limitada por amonio"
 
 
-def etapa_nitrificacion(q_m3d: float, nh4_entrada_mgL: float, nh4_salida_mgL: float,
-                        carrier: Carrier, temperatura_C: float, od_mgL: float = 3.0,
-                        factor_punta: float = 4.0) -> tuple[Etapa, str]:
+def etapa_nitrificacion(
+    q_m3d: float,
+    nh4_entrada_mgL: float,
+    nh4_salida_mgL: float,
+    carrier: Carrier,
+    temperatura_C: float,
+    od_mgL: float = 3.0,
+    factor_punta: float = 4.0,
+) -> tuple[Etapa, str]:
     """Etapa de nitrificación dimensionada con la carga de N amoniacal que entra.
 
     Como en Bengtson (ej. 5), el área se calcula con la carga total de NH4-N que entra
@@ -187,8 +209,9 @@ def etapa_nitrificacion(q_m3d: float, nh4_entrada_mgL: float, nh4_salida_mgL: fl
     """
     salr, regimen = tasa_nitrificacion(nh4_salida_mgL, od_mgL, temperatura_C)
     carga = q_m3d * nh4_entrada_mgL
-    return _geometria("Etapa nitrificación", carga, salr, carrier, q_m3d, factor_punta,
-                      nh4_salida_mgL), regimen
+    return _geometria(
+        "Etapa nitrificación", carga, salr, carrier, q_m3d, factor_punta, nh4_salida_mgL
+    ), regimen
 
 
 # ---------------------------------------------------------------------------
@@ -235,7 +258,11 @@ class ResultadoPlanta:
 
     @property
     def dbo_removida_kg_d(self) -> float:
-        return self.afluente.caudal_m3d * (self.afluente.dbo5_mgL - self.efluente["DBO5 soluble"]) / 1000.0
+        return (
+            self.afluente.caudal_m3d
+            * (self.afluente.dbo5_mgL - self.efluente["DBO5 soluble"])
+            / 1000.0
+        )
 
 
 def dimensionar(afluente: Afluente, carrier: Carrier, p: ParametrosProceso) -> ResultadoPlanta:
@@ -257,17 +284,29 @@ def dimensionar(afluente: Afluente, carrier: Carrier, p: ParametrosProceso) -> R
     regimen = None
     if p.nitrificar:
         if p.nh4_objetivo_mgL >= nh4_disponible:
-            adv.append("El NH4 objetivo es mayor que el disponible: la etapa de nitrificación no hace falta.")
+            adv.append(
+                "El NH4 objetivo es mayor que el disponible: "
+                "la etapa de nitrificación no hace falta."
+            )
             nh4_e = nh4_disponible
             n_nitrificado = 0.0
         else:
-            e2, regimen = etapa_nitrificacion(q, nh4_disponible, p.nh4_objetivo_mgL, carrier,
-                                              afluente.temperatura_C, p.od_mgL, afluente.factor_punta)
+            e2, regimen = etapa_nitrificacion(
+                q,
+                nh4_disponible,
+                p.nh4_objetivo_mgL,
+                carrier,
+                afluente.temperatura_C,
+                p.od_mgL,
+                afluente.factor_punta,
+            )
             carga_dbo_e2 = q * dbo_sol_e / e2.area_m2
             if carga_dbo_e2 > 0.5:
-                adv.append(f"Carga de DBO a la etapa de nitrificación {carga_dbo_e2:.2f} g/m²·d > 0,5: "
-                           "los heterótrofos compiten con los nitrificantes (Bengtson ej. 5). "
-                           "Baje la SALR de la etapa DBO.")
+                adv.append(
+                    f"Carga de DBO a la etapa de nitrificación {carga_dbo_e2:.2f} g/m²·d > 0,5: "
+                    "los heterótrofos compiten con los nitrificantes (Bengtson ej. 5). "
+                    "Baje la SALR de la etapa DBO."
+                )
             etapas.append(e2)
             nh4_e = p.nh4_objetivo_mgL
             n_nitrificado = nh4_disponible - nh4_e
@@ -283,10 +322,14 @@ def dimensionar(afluente: Afluente, carrier: Carrier, p: ParametrosProceso) -> R
     alc_restante = afluente.alcalinidad_mgL_caco3 - alc_consumida
     alc_dosis_mgL = max(p.alcalinidad_residual_mgL - alc_restante, 0.0)
     if alc_dosis_mgL > 0:
-        adv.append(f"Hay que dosificar {alc_dosis_mgL:.0f} mg/L de alcalinidad (como CaCO3) "
-                   "para no bajar de la alcalinidad residual mínima.")
+        adv.append(
+            f"Hay que dosificar {alc_dosis_mgL:.0f} mg/L de alcalinidad (como CaCO3) "
+            "para no bajar de la alcalinidad residual mínima."
+        )
 
-    log_total = p.log_remocion_coliformes_bio + (p.log_remocion_desinfeccion if p.desinfeccion else 0.0)
+    log_total = p.log_remocion_coliformes_bio + (
+        p.log_remocion_desinfeccion if p.desinfeccion else 0.0
+    )
     coli_e = afluente.coliformes_nmp100mL * 10 ** (-log_total)
 
     efluente = {
@@ -314,5 +357,8 @@ def dimensionar(afluente: Afluente, carrier: Carrier, p: ParametrosProceso) -> R
         "Dosis requerida (kg/d CaCO3)": alc_dosis_mgL * q / 1000.0,
     }
     if afluente.temperatura_C < 10 and p.nitrificar:
-        adv.append("Temperatura < 10 °C: la corrección θ^(T−15) se extrapola lejos de 15 °C; verifique con el proveedor.")
+        adv.append(
+            "Temperatura < 10 °C: la corrección θ^(T−15) se extrapola lejos de 15 °C; "
+            "verifique con el proveedor."
+        )
     return ResultadoPlanta(afluente, etapas, regimen, efluente, lodos, alcalinidad, adv)

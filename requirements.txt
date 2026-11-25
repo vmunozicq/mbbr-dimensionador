@@ -1,7 +1,7 @@
+# Dependencias de ejecución (las lee Streamlit Community Cloud). Fija versiones al publicar.
+streamlit>=1.40
 numpy>=1.26
-pandas>=2.1
+pandas>=2.2
 scipy>=1.11
 plotly>=5.18
-streamlit>=1.32
 openpyxl>=3.1
-pytest>=8.0

@@ -1,18 +1,34 @@
-import math
-
-import numpy as np
 import pytest
 
-from mbbr.diseno import (Afluente, Campamento, Carrier, ParametrosProceso, dimensionar,
-                         razon_remocion_dbo, tasa_nitrificacion)
-from mbbr.oxigeno import Aireacion, calcular_aire, demanda_oxigeno, oxigeno_saturacion, presion_barometrica_kPa
-
+from mbbr.diseno import (
+    Afluente,
+    Campamento,
+    Carrier,
+    ParametrosProceso,
+    dimensionar,
+    razon_remocion_dbo,
+    tasa_nitrificacion,
+)
+from mbbr.oxigeno import (
+    Aireacion,
+    calcular_aire,
+    demanda_oxigeno,
+    oxigeno_saturacion,
+    presion_barometrica_kPa,
+)
 
 # --- Afluente desde población -------------------------------------------------
 
+
 def test_campamento_caudal_y_concentraciones():
-    c = Campamento(poblacion_hab=400, dotacion_L_hab_d=150, coef_recuperacion=0.8,
-                   aporte_dbo5_g_hab_d=50, aporte_nkt_g_hab_d=10, aporte_sst_g_hab_d=55)
+    c = Campamento(
+        poblacion_hab=400,
+        dotacion_L_hab_d=150,
+        coef_recuperacion=0.8,
+        aporte_dbo5_g_hab_d=50,
+        aporte_nkt_g_hab_d=10,
+        aporte_sst_g_hab_d=55,
+    )
     a = c.afluente()
     assert a.caudal_m3d == pytest.approx(48.0)
     assert a.dbo5_mgL == pytest.approx(400 * 50 / 48)  # 416,7 mg/L
@@ -30,6 +46,7 @@ def test_carrier_rechaza_llenado_excesivo():
 
 
 # --- Cinética ------------------------------------------------------------------
+
 
 def test_razon_remocion_rango():
     assert razon_remocion_dbo(7.5) == pytest.approx(0.9225)
@@ -51,6 +68,7 @@ def test_nitrificacion_baja_con_temperatura():
 
 
 # --- Oxígeno -------------------------------------------------------------------
+
 
 def test_saturacion_oxigeno_standard_methods():
     # Standard Methods 4500-O, tabla de solubilidad a 1 atm y salinidad 0
@@ -80,12 +98,18 @@ def test_aire_aumenta_con_altitud():
 
 
 def test_aire_caso_a_mano():
-    """Caso calculado a mano en MODELO.md (V7): nivel del mar, 20 °C, OD = 0, α = β = 1.
+    """Caso calculado a mano en docs/modelo.md (V7): nivel del mar, 20 °C, OD = 0, α = β = 1.
 
     Con esas condiciones el factor de conversión es Cs,campo/Cs,std = 1 y SOTR = AOTR.
     """
-    a = Aireacion(alfa=1, beta=1, od_operacion_mgL=0, altitud_m=0, sote_pct_por_m=1.5,
-                  profundidad_difusor_m=4.0)
+    a = Aireacion(
+        alfa=1,
+        beta=1,
+        od_operacion_mgL=0,
+        altitud_m=0,
+        sote_pct_por_m=1.5,
+        profundidad_difusor_m=4.0,
+    )
     r = calcular_aire(100, 0, 20, a)
     assert r.sotr_kg_d == pytest.approx(100)
     # SOTE = 6 %; aire = 100 / (0,06 · 1,204 · 0,2318) / 24 = 248,9 m³/h
@@ -99,9 +123,12 @@ def test_od_imposible():
 
 # --- Planta completa ----------------------------------------------------------
 
+
 def _planta(nitrificar: bool, **kw):
     a = Campamento(poblacion_hab=300).afluente(temperatura_C=15)
-    return dimensionar(a, Carrier(), ParametrosProceso(nitrificar=nitrificar, salr_dbo_g_m2_d=5, **kw))
+    return dimensionar(
+        a, Carrier(), ParametrosProceso(nitrificar=nitrificar, salr_dbo_g_m2_d=5, **kw)
+    )
 
 
 def test_planta_sin_nitrificacion_no3_cero():
@@ -123,8 +150,12 @@ def test_planta_con_nitrificacion_balance_de_nitrogeno():
 def test_planta_lodos_coherentes():
     r = _planta(False)
     delta = r.afluente.dbo5_mgL - r.efluente["DBO5 soluble"]
-    assert r.lodos["SSV producidos (kg/d)"] == pytest.approx(0.30 * delta * r.afluente.caudal_m3d / 1000)
-    assert r.lodos["SST producidos (kg/d)"] == pytest.approx(r.lodos["SSV producidos (kg/d)"] / 0.85)
+    assert r.lodos["SSV producidos (kg/d)"] == pytest.approx(
+        0.30 * delta * r.afluente.caudal_m3d / 1000
+    )
+    assert r.lodos["SST producidos (kg/d)"] == pytest.approx(
+        r.lodos["SSV producidos (kg/d)"] / 0.85
+    )
 
 
 def test_desinfeccion_reduce_coliformes():

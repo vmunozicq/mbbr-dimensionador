@@ -1,6 +1,6 @@
 """Verificación del efluente contra normas chilenas de emisión de residuos líquidos.
 
-Los límites están en data/normas/*.csv, transcritos de las copias de LeyChile (BCN)
+Los límites están en data/raw/normas/*.csv, transcritos de las copias de LeyChile (BCN)
 indicadas en FUENTES. Revise SOURCES.md antes de usarlos: la norma vigente es la
 que publica LeyChile, no este archivo.
 """
@@ -13,7 +13,7 @@ from pathlib import Path
 
 import pandas as pd
 
-DIR_NORMAS = Path(__file__).resolve().parents[2] / "data" / "normas"
+DIR_NORMAS = Path(__file__).resolve().parents[2] / "data" / "raw" / "normas"
 
 
 @dataclass(frozen=True)
@@ -36,21 +36,51 @@ FUENTES = {
 ESCENARIOS: dict[str, Escenario] = {
     e.clave: e
     for e in [
-        Escenario("DS90_T1", "DS 90/2000 MINSEGPRES", "Tabla Nº 1",
-                  "Descarga a cuerpo fluvial (sin capacidad de dilución)",
-                  "ds90_tabla1.csv", "punto 4.2", FUENTES["DS 90"]),
-        Escenario("DS90_T4", "DS 90/2000 MINSEGPRES", "Tabla Nº 4",
-                  "Descarga marina dentro de la zona de protección litoral",
-                  "ds90_tabla4.csv", "punto 4.4.2", FUENTES["DS 90"]),
-        Escenario("DS609_T4", "DS 609/1998 MOP", "Tabla Nº 4",
-                  "Descarga a alcantarillado con planta de tratamiento de aguas servidas",
-                  "ds609_tabla4.csv", "punto 4.3 (texto según DS 601/2004)", FUENTES["DS 609"]),
-        Escenario("DS46_T1", "DS 46/2002 MINSEGPRES", "Tabla Nº 1",
-                  "Infiltración a acuífero de vulnerabilidad media",
-                  "ds46_tabla1.csv", "artículo 10", FUENTES["DS 46"]),
-        Escenario("DS46_T2", "DS 46/2002 MINSEGPRES", "Tabla Nº 2",
-                  "Infiltración a acuífero de vulnerabilidad baja",
-                  "ds46_tabla2.csv", "artículo 11", FUENTES["DS 46"]),
+        Escenario(
+            "DS90_T1",
+            "DS 90/2000 MINSEGPRES",
+            "Tabla Nº 1",
+            "Descarga a cuerpo fluvial (sin capacidad de dilución)",
+            "ds90_tabla1.csv",
+            "punto 4.2",
+            FUENTES["DS 90"],
+        ),
+        Escenario(
+            "DS90_T4",
+            "DS 90/2000 MINSEGPRES",
+            "Tabla Nº 4",
+            "Descarga marina dentro de la zona de protección litoral",
+            "ds90_tabla4.csv",
+            "punto 4.4.2",
+            FUENTES["DS 90"],
+        ),
+        Escenario(
+            "DS609_T4",
+            "DS 609/1998 MOP",
+            "Tabla Nº 4",
+            "Descarga a alcantarillado con planta de tratamiento de aguas servidas",
+            "ds609_tabla4.csv",
+            "punto 4.3 (texto según DS 601/2004)",
+            FUENTES["DS 609"],
+        ),
+        Escenario(
+            "DS46_T1",
+            "DS 46/2002 MINSEGPRES",
+            "Tabla Nº 1",
+            "Infiltración a acuífero de vulnerabilidad media",
+            "ds46_tabla1.csv",
+            "artículo 10",
+            FUENTES["DS 46"],
+        ),
+        Escenario(
+            "DS46_T2",
+            "DS 46/2002 MINSEGPRES",
+            "Tabla Nº 2",
+            "Infiltración a acuífero de vulnerabilidad baja",
+            "ds46_tabla2.csv",
+            "artículo 11",
+            FUENTES["DS 46"],
+        ),
     ]
 }
 
@@ -79,15 +109,17 @@ def verificar(efluente: dict[str, float], clave: str) -> pd.DataFrame:
             cumple = (lmin is None or valor >= lmin) and (lmax is None or valor <= lmax)
             estado = "Cumple" if cumple else "No cumple"
             uso = valor / lmax * 100 if lmax else None
-        filas.append({
-            "Parámetro": r["parametro"],
-            "Unidad": r["unidad"],
-            "Efluente": valor,
-            "Límite": _formato_limite(lmin, lmax),
-            "% del límite": uso,
-            "Estado": estado,
-            "Nota de la norma": r["nota"],
-        })
+        filas.append(
+            {
+                "Parámetro": r["parametro"],
+                "Unidad": r["unidad"],
+                "Efluente": valor,
+                "Límite": _formato_limite(lmin, lmax),
+                "% del límite": uso,
+                "Estado": estado,
+                "Nota de la norma": r["nota"],
+            }
+        )
     return pd.DataFrame(filas)
 
 
@@ -115,7 +147,7 @@ def excedencias_permitidas(n_muestras: int) -> int:
 
 
 def evaluar_mes(valores: list[float], limite: float) -> dict[str, object]:
-    """Aplica la regla de excedencias a las muestras de un mes para un parámetro con límite máximo."""
+    """Aplica la regla de excedencias a las muestras de un mes (parámetro con límite máximo)."""
     n = len(valores)
     excedidas = [v for v in valores if v > limite]
     sobre_100 = [v for v in excedidas if v > 2 * limite]

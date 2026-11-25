@@ -25,8 +25,9 @@ def oxigeno_saturacion(temperatura_C: float) -> float:
     Es la ecuación de Standard Methods 4500-O. A 20 °C da 9,09 mg/L.
     """
     t = temperatura_C + 273.15
-    ln_cs = (-139.34411 + 1.575701e5 / t - 6.642308e7 / t**2
-             + 1.243800e10 / t**3 - 8.621949e11 / t**4)
+    ln_cs = (
+        -139.34411 + 1.575701e5 / t - 6.642308e7 / t**2 + 1.243800e10 / t**3 - 8.621949e11 / t**4
+    )
     return math.exp(ln_cs)
 
 
@@ -62,16 +63,25 @@ class ResultadoAire:
     o2_nitrificacion_kg_d: float
 
 
-def demanda_oxigeno(q_m3d: float, dbo_removida_mgL: float, px_ssv_kg_d: float,
-                    n_nitrificado_mgL: float, razon_dbo5_dbou: float = 0.68) -> tuple[float, float]:
-    """AOTR en kg O2/d: carbono = DBOu removida − 1,42·Px,SSV; nitrificación = 4,57·N nitrificado."""
+def demanda_oxigeno(
+    q_m3d: float,
+    dbo_removida_mgL: float,
+    px_ssv_kg_d: float,
+    n_nitrificado_mgL: float,
+    razon_dbo5_dbou: float = 0.68,
+) -> tuple[float, float]:
+    """AOTR en kg O2/d.
+
+    Carbono = DBOu removida − 1,42·Px,SSV; nitrificación = 4,57·N nitrificado.
+    """
     o2_c = q_m3d * dbo_removida_mgL / razon_dbo5_dbou / 1000.0 - 1.42 * px_ssv_kg_d
     o2_n = 4.57 * q_m3d * n_nitrificado_mgL / 1000.0
     return max(o2_c, 0.0), o2_n
 
 
-def calcular_aire(aotr_c_kg_d: float, aotr_n_kg_d: float, temperatura_agua_C: float,
-                  a: Aireacion) -> ResultadoAire:
+def calcular_aire(
+    aotr_c_kg_d: float, aotr_n_kg_d: float, temperatura_agua_C: float, a: Aireacion
+) -> ResultadoAire:
     aotr = aotr_c_kg_d + aotr_n_kg_d
     sote = a.sote_pct_por_m / 100.0 * a.profundidad_difusor_m
     if not 0 < sote < 0.6:
@@ -89,10 +99,17 @@ def calcular_aire(aotr_c_kg_d: float, aotr_n_kg_d: float, temperatura_agua_C: fl
     cs_campo = cs_media(oxigeno_saturacion(temperatura_agua_C) * pb / P_ESTANDAR_KPA, pb)
     cs_std = cs_media(oxigeno_saturacion(20.0), P_ESTANDAR_KPA)
 
-    factor = (a.alfa * a.factor_ensuciamiento * (a.beta * cs_campo - a.od_operacion_mgL) / cs_std
-              * a.theta ** (temperatura_agua_C - 20.0))
+    factor = (
+        a.alfa
+        * a.factor_ensuciamiento
+        * (a.beta * cs_campo - a.od_operacion_mgL)
+        / cs_std
+        * a.theta ** (temperatura_agua_C - 20.0)
+    )
     if factor <= 0:
-        raise ValueError("El OD de operación supera la saturación en campo: no hay transferencia posible")
+        raise ValueError(
+            "El OD de operación supera la saturación en campo: no hay transferencia posible"
+        )
     sotr = aotr / factor
     caudal_aire = sotr / (sote * RHO_AIRE_STD * FRACCION_MASICA_O2) / 24.0  # m³/h estándar
     return ResultadoAire(aotr, sotr, sote, cs_campo, pb, caudal_aire, aotr_c_kg_d, aotr_n_kg_d)

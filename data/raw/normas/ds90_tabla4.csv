@@ -1,0 +1,32 @@
+parametro,expresion,unidad,limite_min,limite_max,nota,source_id
+Aceites y grasas,A y G,mg/L,,20,,DS90
+Aluminio,Al,mg/L,,1,,DS90
+Arsénico,As,mg/L,,0.2,,DS90
+Cadmio,Cd,mg/L,,0.02,,DS90
+Cianuro,CN-,mg/L,,0.5,,DS90
+Cobre,Cu,mg/L,,1,,DS90
+Coliformes fecales,Coli/100 ml,NMP/100 mL,,1000,(**) 70 NMP/100 mL en áreas aptas para acuicultura y manejo de recursos bentónicos,DS90
+Índice de fenol,Fenoles,mg/L,,0.5,,DS90
+Cromo hexavalente,Cr6+,mg/L,,0.2,,DS90
+Cromo total,Cr total,mg/L,,2.5,,DS90
+DBO5,DBO5,mg O2/L,,60,,DS90
+Estaño,Sn,mg/L,,0.5,,DS90
+Fluoruro,F-,mg/L,,1.5,,DS90
+Fósforo,P,mg/L,,5,,DS90
+Hidrocarburos totales,HCT,mg/L,,10,,DS90
+Hidrocarburos volátiles,HCV,mg/L,,1,,DS90
+Hierro disuelto,Fe,mg/L,,10,,DS90
+Manganeso,Mn,mg/L,,2,,DS90
+Mercurio,Hg,mg/L,,0.005,,DS90
+Molibdeno,Mo,mg/L,,0.1,,DS90
+Níquel,Ni,mg/L,,2,,DS90
+NKT,NKT,mg/L,,50,Nitrógeno total Kjeldahl,DS90
+pH,pH,unidad pH,6.0,9.0,,DS90
+Plomo,Pb,mg/L,,0.2,,DS90
+SAAM,SAAM,mg/L,,10,,DS90
+Selenio,Se,mg/L,,0.01,,DS90
+Sólidos sedimentables,S SED,mL/L/h,,5,,DS90
+SST,SS,mg/L,,100,,DS90
+Sulfuros,S2-,mg/L,,1,,DS90
+Zinc,Zn,mg/L,,5,,DS90
+Temperatura,T,°C,,30,,DS90

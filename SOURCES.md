@@ -2,15 +2,15 @@
 
 Fecha de consulta de todas las fuentes: 25 de noviembre de 2026.
 
-## Normas (límites en `data/normas/`)
+## Normas (límites en `data/raw/normas/`, columna `source_id`)
 
 Los valores se transcribieron de copias del texto de LeyChile (Biblioteca del Congreso Nacional) alojadas en sitios públicos, porque el sitio de LeyChile no estaba accesible desde el entorno de trabajo. **Antes de publicar, contrastar cada CSV con LeyChile.**
 
-| Archivo | Norma | Texto consultado | Texto oficial |
-|---|---|---|---|
-| `ds90_tabla1.csv`, `ds90_tabla4.csv` | DS 90/2000 MINSEGPRES, norma de emisión de residuos líquidos a aguas marinas y continentales superficiales (D.O. 07-03-2001) | Copia LeyChile impresa el 09-08-2018: https://faolex.fao.org/docs/pdf/chi28651.pdf | https://www.bcn.cl/leychile/navegar?idNorma=182637 |
-| `ds609_tabla4.csv` | DS 609/1998 MOP, norma de emisión de riles a sistemas de alcantarillado (D.O. 20-07-1998), modificado por DS 3592/2000 y DS 601/2004 | Copia LeyChile (Id Norma 121486) generada el 18-10-2018: https://faolex.fao.org/docs/pdf/chi21602.pdf | https://www.bcn.cl/leychile/navegar?idNorma=121486 |
-| `ds46_tabla1.csv`, `ds46_tabla2.csv` | DS 46/2002 MINSEGPRES, norma de emisión de residuos líquidos a aguas subterráneas (D.O. 17-01-2003) | Copia LeyChile (Id Norma 206883) generada el 30-04-2019, alojada por el MMA: https://vu.mma.gob.cl/manuals/riles/D.S._N_46_2002_MINSEGPRES.pdf | https://www.bcn.cl/leychile/navegar?idNorma=206883 |
+| source_id | Archivo | Norma | Texto consultado | Texto oficial |
+|---|---|---|---|---|
+| DS90 | `ds90_tabla1.csv`, `ds90_tabla4.csv` | DS 90/2000 MINSEGPRES, norma de emisión de residuos líquidos a aguas marinas y continentales superficiales (D.O. 07-03-2001) | Copia LeyChile impresa el 09-08-2018: https://faolex.fao.org/docs/pdf/chi28651.pdf | https://www.bcn.cl/leychile/navegar?idNorma=182637 |
+| DS609 | `ds609_tabla4.csv` | DS 609/1998 MOP, norma de emisión de riles a sistemas de alcantarillado (D.O. 20-07-1998), modificado por DS 3592/2000 y DS 601/2004 | Copia LeyChile (Id Norma 121486) generada el 18-10-2018: https://faolex.fao.org/docs/pdf/chi21602.pdf | https://www.bcn.cl/leychile/navegar?idNorma=121486 |
+| DS46 | `ds46_tabla1.csv`, `ds46_tabla2.csv` | DS 46/2002 MINSEGPRES, norma de emisión de residuos líquidos a aguas subterráneas (D.O. 17-01-2003) | Copia LeyChile (Id Norma 206883) generada el 30-04-2019, alojada por el MMA: https://vu.mma.gob.cl/manuals/riles/D.S._N_46_2002_MINSEGPRES.pdf | https://www.bcn.cl/leychile/navegar?idNorma=206883 |
 
 **Norma en revisión:** el MMA publicó en 2026 un documento "NE RILES aprobado por CMSyCC" (https://mma.gob.cl/wp-content/uploads/2026/02/NE-RILES-aprobado-por-CMSyCC.pdf), que corresponde a la revisión de la norma de emisión de residuos líquidos. No se revisó su contenido ni su estado de publicación. Si ya está vigente, las tablas del DS 90 de este repo pueden estar desactualizadas.
 

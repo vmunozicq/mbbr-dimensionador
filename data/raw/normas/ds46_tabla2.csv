@@ -1,0 +1,30 @@
+parametro,expresion,unidad,limite_min,limite_max,nota,source_id
+pH,pH,unidad pH,6.0,8.5,,DS46
+Cianuro,CN,mg/L,,0.2,,DS46
+Cloruros,Cl,mg/L,,250,,DS46
+Fluoruro,F,mg/L,,5,,DS46
+N-Nitrato + N-Nitrito,NO3-N + NO2-N,mg/L,,15,,DS46
+Sulfatos,SO4,mg/L,,500,,DS46
+Sulfuros,S,mg/L,,5,,DS46
+Aceites y grasas,A y G,mg/L,,10,,DS46
+Benceno,C6H6,mg/L,,0.01,,DS46
+Pentaclorofenol,C6OHCl5,mg/L,,0.009,,DS46
+Tetracloroeteno,C2Cl4,mg/L,,0.04,,DS46
+Tolueno,C6H5CH3,mg/L,,0.7,,DS46
+Triclorometano,CHCl3,mg/L,,0.2,,DS46
+Xileno,C6H4C2H6,mg/L,,0.5,,DS46
+Aluminio,Al,mg/L,,20,,DS46
+Arsénico,As,mg/L,,0.01,,DS46
+Boro,B,mg/L,,3,,DS46
+Cadmio,Cd,mg/L,,0.002,,DS46
+Cobre,Cu,mg/L,,3,,DS46
+Cromo hexavalente,Cr6+,mg/L,,0.2,,DS46
+Hierro,Fe,mg/L,,10,,DS46
+Manganeso,Mn,mg/L,,2,,DS46
+Mercurio,Hg,mg/L,,0.001,,DS46
+Molibdeno,Mo,mg/L,,2.5,,DS46
+Níquel,Ni,mg/L,,0.5,,DS46
+Plomo,Pb,mg/L,,0.05,,DS46
+Selenio,Se,mg/L,,0.02,,DS46
+Zinc,Zn,mg/L,,20,,DS46
+NKT,NKT,mg/L,,15,Nitrógeno total Kjeldahl,DS46

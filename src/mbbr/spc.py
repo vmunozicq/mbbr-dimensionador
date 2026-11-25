@@ -63,15 +63,15 @@ def reglas_western_electric(x: np.ndarray, media: float, sigma: float) -> list[s
             marcas[i] = "R1"
             continue
         for signo in (1, -1):
-            v3 = z[max(0, i - 2): i + 1] * signo
+            v3 = z[max(0, i - 2) : i + 1] * signo
             if len(v3) == 3 and (v3 > 2).sum() >= 2 and z[i] * signo > 2:
                 marcas[i] = "R2"
                 break
-            v5 = z[max(0, i - 4): i + 1] * signo
+            v5 = z[max(0, i - 4) : i + 1] * signo
             if len(v5) == 5 and (v5 > 1).sum() >= 4 and z[i] * signo > 1:
                 marcas[i] = "R3"
                 break
-            v8 = z[max(0, i - 7): i + 1] * signo
+            v8 = z[max(0, i - 7) : i + 1] * signo
             if len(v8) == 8 and (v8 > 0).all():
                 marcas[i] = "R4"
                 break
@@ -113,9 +113,15 @@ def capacidad_superior(valores: np.ndarray | list[float], usl: float) -> Capacid
     return Capacidad(usl, media, sigma_c, sigma_g, cpk, ppk, p_norm, cpk_log, frac)
 
 
-def serie_sintetica(media: float, cv: float = 0.25, n: int = 90, inicio: str = "2026-01-05",
-                    cambio_en: int | None = 60, factor_cambio: float = 1.6,
-                    semilla: int = 7) -> pd.DataFrame:
+def serie_sintetica(
+    media: float,
+    cv: float = 0.25,
+    n: int = 90,
+    inicio: str = "2026-01-05",
+    cambio_en: int | None = 60,
+    factor_cambio: float = 1.6,
+    semilla: int = 7,
+) -> pd.DataFrame:
     """Serie diaria SINTÉTICA de concentración en el efluente (lognormal).
 
     No representa ninguna planta real. Si cambio_en no es None, desde ese día la

@@ -8,12 +8,14 @@ así que se esperan diferencias de ~0,1 %. Tolerancia: 0,5 %.
 
 import pytest
 
-from mbbr.diseno import Afluente, Carrier, etapa_dbo, tasa_nitrificacion, etapa_nitrificacion
+from mbbr.diseno import Afluente, Carrier, etapa_dbo, etapa_nitrificacion, tasa_nitrificacion
 
 MGD = 3785.41  # m³/d
 TOL = 0.005
 
-CARRIER_BENGTSON = Carrier(superficie_especifica_m2m3=600, fraccion_vacios=0.60, fraccion_llenado=0.40)
+CARRIER_BENGTSON = Carrier(
+    superficie_especifica_m2m3=600, fraccion_vacios=0.60, fraccion_llenado=0.40
+)
 
 
 def _afl(q_mgd: float, dbo: float) -> Afluente:
@@ -67,7 +69,7 @@ def test_ejemplo_5_correccion_temperatura_documenta_discrepancia():
     """La fuente informa 0,65 g/m²·d a 45 °F sin mostrar el cálculo.
 
     0,88 × 1,058^(7,22 − 15) = 0,57 g/m²·d. El modelo usa el valor que sale de la
-    ecuación declarada; la discrepancia queda anotada en MODELO.md (V5).
+    ecuación declarada; la discrepancia queda anotada en docs/modelo.md (V5).
     """
     t = (45 - 32) * 5 / 9
     tasa, _ = tasa_nitrificacion(3.3, od_mgL=3.0, temperatura_C=t)

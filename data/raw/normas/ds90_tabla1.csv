@@ -1,0 +1,36 @@
+parametro,expresion,unidad,limite_min,limite_max,nota,source_id
+Aceites y grasas,A y G,mg/L,,20,,DS90
+Aluminio,Al,mg/L,,5,,DS90
+Arsénico,As,mg/L,,0.5,,DS90
+Boro,B,mg/L,,0.75,,DS90
+Cadmio,Cd,mg/L,,0.01,,DS90
+Cianuro,CN-,mg/L,,0.20,,DS90
+Cloruros,Cl-,mg/L,,400,,DS90
+Cobre total,Cu,mg/L,,1,,DS90
+Coliformes fecales,Coli/100 ml,NMP/100 mL,,1000,,DS90
+Índice de fenol,Fenoles,mg/L,,0.5,,DS90
+Cromo hexavalente,Cr6+,mg/L,,0.05,,DS90
+DBO5,DBO5,mg O2/L,,35,(*) En PTAS domésticas no se considera el contenido de algas (punto 6.6),DS90
+Fósforo,P,mg/L,,10,,DS90
+Fluoruro,F-,mg/L,,1.5,,DS90
+Hidrocarburos fijos,HF,mg/L,,10,,DS90
+Hierro disuelto,Fe,mg/L,,5,,DS90
+Manganeso,Mn,mg/L,,0.3,,DS90
+Mercurio,Hg,mg/L,,0.001,,DS90
+Molibdeno,Mo,mg/L,,1,,DS90
+Níquel,Ni,mg/L,,0.2,,DS90
+NKT,NKT,mg/L,,50,Nitrógeno total Kjeldahl,DS90
+Pentaclorofenol,C6OHCl5,mg/L,,0.009,,DS90
+pH,pH,unidad pH,6.0,8.5,,DS90
+Plomo,Pb,mg/L,,0.05,,DS90
+Poder espumógeno,PE,mm,,7,,DS90
+Selenio,Se,mg/L,,0.01,,DS90
+SST,SS,mg/L,,80,(*) En PTAS domésticas no se considera el contenido de algas (punto 6.6),DS90
+Sulfatos,SO4 2-,mg/L,,1000,,DS90
+Sulfuros,S2-,mg/L,,1,,DS90
+Temperatura,T,°C,,35,,DS90
+Tetracloroeteno,C2Cl4,mg/L,,0.04,,DS90
+Tolueno,C6H5CH3,mg/L,,0.7,,DS90
+Triclorometano,CHCl3,mg/L,,0.2,,DS90
+Xileno,C6H4C2H6,mg/L,,0.5,,DS90
+Zinc,Zn,mg/L,,3,,DS90

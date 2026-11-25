@@ -1,25 +1,35 @@
 import numpy as np
-import pandas as pd
 import pytest
 
 from mbbr import normativa as nv
 from mbbr import spc
 
-
 # --- Tablas normativas ----------------------------------------------------------
 # Valores de referencia de los parámetros clave, revisados contra las copias de
 # LeyChile citadas en SOURCES.md. Si alguien edita un CSV por error, estos tests fallan.
 
-@pytest.mark.parametrize("clave,parametro,lmax", [
-    ("DS90_T1", "DBO5", 35), ("DS90_T1", "SST", 80), ("DS90_T1", "NKT", 50),
-    ("DS90_T1", "Coliformes fecales", 1000), ("DS90_T1", "Fósforo", 10),
-    ("DS90_T1", "Aceites y grasas", 20),
-    ("DS90_T4", "DBO5", 60), ("DS90_T4", "SST", 100),
-    ("DS609_T4", "DBO5", 300), ("DS609_T4", "SST", 300), ("DS609_T4", "NH4-N", 80),
-    ("DS609_T4", "Aceites y grasas", 150),
-    ("DS46_T1", "NKT", 10), ("DS46_T1", "N-Nitrato + N-Nitrito", 10),
-    ("DS46_T2", "NKT", 15), ("DS46_T2", "N-Nitrato + N-Nitrito", 15),
-])
+
+@pytest.mark.parametrize(
+    "clave,parametro,lmax",
+    [
+        ("DS90_T1", "DBO5", 35),
+        ("DS90_T1", "SST", 80),
+        ("DS90_T1", "NKT", 50),
+        ("DS90_T1", "Coliformes fecales", 1000),
+        ("DS90_T1", "Fósforo", 10),
+        ("DS90_T1", "Aceites y grasas", 20),
+        ("DS90_T4", "DBO5", 60),
+        ("DS90_T4", "SST", 100),
+        ("DS609_T4", "DBO5", 300),
+        ("DS609_T4", "SST", 300),
+        ("DS609_T4", "NH4-N", 80),
+        ("DS609_T4", "Aceites y grasas", 150),
+        ("DS46_T1", "NKT", 10),
+        ("DS46_T1", "N-Nitrato + N-Nitrito", 10),
+        ("DS46_T2", "NKT", 15),
+        ("DS46_T2", "N-Nitrato + N-Nitrito", 15),
+    ],
+)
 def test_limites_clave(clave, parametro, lmax):
     t = nv.cargar_tabla(clave).set_index("parametro")
     assert t.loc[parametro, "limite_max"] == lmax
@@ -57,7 +67,9 @@ def test_verificar_ph_bajo():
     assert df.loc["pH", "Estado"] == "No cumple"
 
 
-@pytest.mark.parametrize("n,esperado", [(0, 0), (1, 1), (10, 1), (11, 2), (20, 2), (21, 3), (30, 3)])
+@pytest.mark.parametrize(
+    "n,esperado", [(0, 0), (1, 1), (10, 1), (11, 2), (20, 2), (21, 3), (30, 3)]
+)
 def test_excedencias_permitidas(n, esperado):
     assert nv.excedencias_permitidas(n) == esperado
 
@@ -72,6 +84,7 @@ def test_evaluar_mes():
 
 
 # --- SPC ------------------------------------------------------------------------
+
 
 def test_limites_imr_caso_a_mano():
     # x = 10, 12, 11, 13, 9 → x̄ = 11; MR = 2, 1, 2, 4 → MR̄ = 2,25; σ = 2,25/1,128

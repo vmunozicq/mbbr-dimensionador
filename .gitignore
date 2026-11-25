@@ -1,6 +1,13 @@
 __pycache__/
-*.pyc
-.pytest_cache/
+*.py[cod]
 .venv/
-*.xlsx
+venv/
+.pytest_cache/
+.ruff_cache/
+.ipynb_checkpoints/
 .DS_Store
+.env
+.streamlit/secrets.toml
+data/processed/*
+!data/processed/.gitkeep
+*.xlsx

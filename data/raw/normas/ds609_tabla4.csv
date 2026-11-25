@@ -1,0 +1,26 @@
+parametro,expresion,unidad,limite_min,limite_max,nota,source_id
+Aceites y grasas,A y G,mg/L,,150,,DS609
+Aluminio,Al,mg/L,,10,(1) Si la captación supera el valor el límite es la concentración de captación,DS609
+Arsénico,As,mg/L,,0.5,,DS609
+Boro,B,mg/L,,4,(1) Si la captación supera el valor el límite es la concentración de captación,DS609
+Cadmio,Cd,mg/L,,0.5,,DS609
+Cianuro,CN-,mg/L,,1,,DS609
+Cobre,Cu,mg/L,,3,,DS609
+Cromo hexavalente,Cr+6,mg/L,,0.5,,DS609
+Cromo total,Cr,mg/L,,10,,DS609
+Hidrocarburos totales,HC,mg/L,,20,,DS609
+Manganeso,Mn,mg/L,,4,,DS609
+Mercurio,Hg,mg/L,,0.02,,DS609
+Níquel,Ni,mg/L,,4,,DS609
+pH,pH,unidad pH,5.5,9.0,Valor instantáneo,DS609
+Plomo,Pb,mg/L,,1,,DS609
+Poder espumógeno,PE,mm,,7,,DS609
+Sólidos sedimentables,,mL/L/h,,20,,DS609
+Sulfatos,SO4-2,mg/L,,1000,(2) 1.000 a 1.500 mg/L si pH 8-9 y T del ril no supera la del receptor,DS609
+Sulfuros,S-2,mg/L,,5,,DS609
+Temperatura,T,°C,,35,Valor instantáneo,DS609
+Zinc,Zn,mg/L,,5,,DS609
+DBO5,DBO5,mg/L,,300,,DS609
+Fósforo,P,mg/L,,15,(3) 10 mg/L si el alcantarillado descarga a lago laguna o embalse o a su afluente,DS609
+NH4-N,NH4+,mg/L,,80,Nitrógeno amoniacal; el DS 609 no limita NKT,DS609
+SST,S.S.,mg/L,,300,,DS609
