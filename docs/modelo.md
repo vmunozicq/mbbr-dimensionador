@@ -164,18 +164,18 @@ $$C_{pk} = \frac{\mathrm{USL} - \bar{x}}{3\,\sigma_{corto}} \qquad P_{pk} = \fra
 
 | Código | Supuesto | Valor por defecto | Fuente o justificación | Estado | Revisado |
 |---|---|---|---|---|---|
-| S1 | Dotación de agua potable | 200 L/hab·d | Rango habitual en campamentos 150–250 L/hab·d. **Sin fuente citada aún** | ⚠ Verificar | ☐ |
-| S2 | Coeficiente de recuperación | 0,8 | Práctica habitual en Chile para alcantarillado. **Confirmar referencia (p. ej. NCh 1105)** | ⚠ Verificar | ☐ |
-| S3 | Aporte de DBO5 | 50 g/hab·d | Valor típico en Latinoamérica; M&E da valores mayores para EE. UU. **Sin fuente citada aún** | ⚠ Verificar | ☐ |
-| S4 | Aporte de NKT | 10 g/hab·d | Orden de magnitud de M&E; **sin fuente citada aún** | ⚠ Verificar | ☐ |
-| S5 | Aporte de SST | 55 g/hab·d | Orden de magnitud de M&E; **sin fuente citada aún** | ⚠ Verificar | ☐ |
+| S1 | Dotación de agua potable | 200 L/hab·d | Supuesto de diseño. El DS 594, arts. 14 y 15, fija solo un mínimo de 100 L/persona·d en faenas o campamentos sin red; von Sperling (2007, tabla 2.5) da 90–140 L/hab·d en localidades < 5.000 hab. Sensibilidad (300 hab, 15 °C): con 150 L/hab·d la DBO5 del efluente sube a 37,5 mg/L y no cumple el DS 90; con 250, el Cpk sube a 0,67 | Supuesto de diseño | ☐ |
+| S2 | Coeficiente de recuperación | 0,8 | NCh 1105:2019, cláusula 6.4.1: entre 0,7 y 1,0, justificado por el proyectista. Von Sperling (2007, sec. 2.1.2.4): 0,8 es el valor usual | Fuente pública | ☐ |
+| S3 | Aporte de DBO5 | 50 g/hab·d | RAS 2000, Título E (Colombia), tabla E.2.6: intervalo 25–80, valor sugerido 50 | Fuente pública | ☐ |
+| S4 | Aporte de NKT | 10 g/hab·d | RAS 2000, Título E, tabla E.2.6: intervalo 9,3–13,7, valor sugerido 12. Con 12 el nitrato del efluente sube de 46,9 a 59,4 mg/L (300 hab, 15 °C) | Fuente pública | ☐ |
+| S5 | Aporte de SST | 55 g/hab·d | RAS 2000, Título E, tabla E.2.6: intervalo 30–100, valor sugerido 50 | Fuente pública | ☐ |
 | S6 | Superficie específica protegida del carrier | 500 m²/m³ | Bengtson: rango 350–1.200 m²/m³ (usa 600 en sus ejemplos). El valor real lo da el proveedor | Ficha del proveedor | ☐ |
 | S7 | Fracción de vacíos del carrier | 0,60 | Bengtson, ejemplos 3–6 | Fuente pública | ☐ |
 | S8 | Fracción de llenado | 0,50 (máx. 0,70) | Bengtson usa 0,40; sobre ~0,67–0,70 la mezcla se complica | Verificar con Ødegaard | ☐ |
 | S9 | SALR de DBO y ajuste de eficiencia | 5 g/m²·d (7,5 sin nitrificación) | Ødegaard (1999) vía Bengtson; ajuste lineal SARR/SALR = 0,975 − 0,007·SALR | Fuente pública | ☐ |
 | S10 | Coliformes fecales en el afluente | 10⁷ NMP/100 mL | Orden de magnitud de agua servida cruda | ⚠ Verificar | ☐ |
 | S11 | Alcalinidad del afluente | 200 mg/L CaCO3 | Depende del agua potable del sitio | Dato de terreno | ☐ |
-| S12 | Factor de punta horario | 4 | Bengtson, ejemplos. En Chile se usa Harmon o Babbitt según población | ⚠ Verificar | ☐ |
+| S12 | Factor de punta horario | 4 | Bengtson, ejemplos. La NCh 1105:2019, cláusula 6.6.1.1, usa Harmon solo desde 1.000 hab; entre 100 y 1.000 hab interpola la tabla de Boston (anexo A, tabla A.1) con el caudal de Harmon a 1.000 hab, lo que para 300 hab y 160 L/hab·d da del orden de 7,8. Solo afecta el TRH en punta (1,2 h → ~0,6 h con 7,8); el volumen se dimensiona con la carga media | ⚠ Verificar | ☐ |
 | S13 | SARR limitada por OD proporcional al OD | 0,88·OD/3 | Solo está validado el punto OD = 3 mg/L. Ødegaard muestra una relación aproximadamente lineal en el tramo limitado por OD | ⚠ Supuesto propio | ☐ |
 | S14 | Rendimiento observado | 0,30 kg SSV/kg DBO5 | Orden de magnitud para biopelícula; **confirmar con M&E** | ⚠ Verificar | ☐ |
 | S15 | Razón SSV/SST | 0,85 | Valor típico de lodo biológico | Verificar | ☐ |
