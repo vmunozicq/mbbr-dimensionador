@@ -3,7 +3,7 @@
 > Dimensiona una planta compacta MBBR para un campamento a partir de su población y dice qué norma de descarga cumple el efluente, y con cuánta holgura.
 
 [![CI](https://github.com/vmunozicq/mbbr-dimensionador/actions/workflows/ci.yml/badge.svg)](https://github.com/vmunozicq/mbbr-dimensionador/actions/workflows/ci.yml)
-[![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://NOMBRE-APP.streamlit.app)
+[![Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://mbbr-dimensionador.streamlit.app)
 [![Licencia: MIT](https://img.shields.io/badge/licencia-MIT-green.svg)](LICENSE)
 
 ![Dimensionamiento](docs/img/dimensionamiento.png)
@@ -69,7 +69,7 @@ Además hay casos calculados a mano para la aireación y la carta I-MR, y 16 lí
 
 ## 5. Demo
 
-- App en línea: https://NOMBRE-APP.streamlit.app
+- App en línea: https://mbbr-dimensionador.streamlit.app
 - Ingresa la población del campamento y la temperatura mínima del agua. Mira el volumen y el aire en la pestaña 1, qué norma falla en la 2 y el Cpk del efluente en la 3. Todo se exporta a Excel desde la barra lateral.
 
 | Verificación normativa | Control estadístico |

@@ -22,6 +22,15 @@ Los valores se transcribieron de copias del texto de LeyChile (Biblioteca del Co
 - Metcalf & Eddy / AECOM (2014). *Wastewater Engineering: Treatment and Resource Recovery*, 5ª ed. McGraw-Hill. Cap. 5 (aireación) y cap. 9 (MBBR, ec. 9-48 y fig. 9-25). Solo se citan ecuaciones; no se reproduce texto.
 - Salvetti, R., Azzellino, A., Canziani, R., Bonomo, L. (2006). Effects of temperature on tertiary nitrification in moving-bed biofilm reactors. *Water Research* 40. Citado vía Bengtson para θ = 1,058 y 1,098; **verificar volumen, páginas y DOI antes de publicar**.
 
+## Caracterización del afluente (supuestos S1–S5 y S12)
+
+Consultadas el 7 de diciembre de 2026.
+
+- DS 594/1999 MINSAL, reglamento sobre condiciones sanitarias y ambientales básicas en los lugares de trabajo, arts. 14 y 15 (dotación mínima en faenas y campamentos). Texto actualizado: https://www.ist.cl/wp-content/uploads/2016/08/DECRETO-SUPREMO-594-ACTUALIZADO-2019.pdf · oficial: https://www.bcn.cl/leychile/navegar?idNorma=167766
+- NCh 1105:2019, Ingeniería sanitaria – Alcantarillado de aguas residuales – Diseño y cálculo de redes. Cláusulas 6.4.1 (coeficiente de recuperación) y 6.6.1.1 (caudal máximo horario). Copia consultada: https://studylib.es/doc/9090240/nch-1105-2019-ingenieria-sanitaria-alcan. Solo se cita el número de cláusula.
+- Ministerio de Desarrollo Económico de Colombia (2000). RAS 2000, Título E, tabla E.2.6 (aportes per cápita). https://minvivienda.gov.co/sites/default/files/documentos/010710_ras_titulo_e_.pdf
+- von Sperling, M. (2007). *Wastewater Characteristics, Treatment and Disposal*. IWA Publishing, acceso abierto (CC BY-NC-ND): https://library.oapen.org/handle/20.500.12657/31053. Tabla 2.5 (consumo per cápita) y sec. 2.1.2.4 (coeficiente de retorno).
+
 ## Oxígeno
 
 - Benson, B. B., Krause, D. (1984). The concentration and isotopic fractionation of oxygen dissolved in freshwater and seawater in equilibrium with the atmosphere. *Limnology and Oceanography* 29(3), 620–632. https://doi.org/10.4319/lo.1984.29.3.0620 (ecuación usada en Standard Methods 4500-O).
